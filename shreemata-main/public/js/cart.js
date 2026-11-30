@@ -558,6 +558,10 @@ function setupDeliveryMethodListeners() {
             } else if (option.value === 'home' && option.checked) {
                 if (storeInfo) storeInfo.style.display = 'none';
             }
+            const courierNoticeEl = document.getElementById("cartBillingCourierNotice");
+            if (courierNoticeEl) {
+                courierNoticeEl.style.display = (option.value === 'home' && option.checked) ? 'block' : 'none';
+            }
             
             // Update only totals, don't reload entire cart
             await updateCartTotals();
@@ -611,6 +615,10 @@ function updateDeliveryMethodDisplay() {
         storeInfo.style.display = 'block';
     } else if (selectedMethod.value === 'home' && storeInfo) {
         storeInfo.style.display = 'none';
+    }
+    const courierNoticeEl = document.getElementById("cartBillingCourierNotice");
+    if (courierNoticeEl) {
+        courierNoticeEl.style.display = (selectedMethod.value === 'home') ? 'block' : 'none';
     }
 }
 
@@ -2650,6 +2658,7 @@ async function showCartBillingAddressModal() {
     const pincodeRow = document.getElementById("cartBillingPincodeRow");
     const pincodeInput = document.getElementById("cartBillingPincode");
     const noteEl = document.getElementById("cartBillingSameAsDeliveryNote");
+    const courierNoticeEl = document.getElementById("cartBillingCourierNotice");
     
     if (needsCourierDelivery) {
         if (modalTitle) modalTitle.textContent = "📋 Delivery Details";
@@ -2667,6 +2676,7 @@ async function showCartBillingAddressModal() {
         if (pincodeRow) pincodeRow.style.display = "block";
         if (pincodeInput) pincodeInput.required = true;
         if (noteEl) noteEl.style.display = "flex";
+        if (courierNoticeEl) courierNoticeEl.style.display = "block";
     } else {
         if (modalTitle) modalTitle.textContent = "📋 Store Pickup Details";
         if (bannerTitle) bannerTitle.textContent = "🏠 Store Pickup Details";
@@ -2683,6 +2693,7 @@ async function showCartBillingAddressModal() {
         if (pincodeRow) pincodeRow.style.display = "none";
         if (pincodeInput) pincodeInput.required = false;
         if (noteEl) noteEl.style.display = "none";
+        if (courierNoticeEl) courierNoticeEl.style.display = "none";
     }
 
     const setVal = (id, val) => {

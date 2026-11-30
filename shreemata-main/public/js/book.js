@@ -1443,6 +1443,7 @@ async function showBillingAddressModal(deliveryMethod) {
     const pincodeRow = document.getElementById("billingPincodeRow");
     const pincodeInput = document.getElementById("billingPincode");
     const noteEl = document.getElementById("billingSameAsDeliveryNote");
+    const courierNoticeEl = document.getElementById("billingCourierNotice");
 
     console.log("Selected delivery method:", window.selectedDeliveryMethod);
 
@@ -1462,6 +1463,7 @@ async function showBillingAddressModal(deliveryMethod) {
         if (pincodeRow) pincodeRow.style.display = "block";
         if (pincodeInput) pincodeInput.required = true;
         if (noteEl) noteEl.style.display = "flex";
+        if (courierNoticeEl) courierNoticeEl.style.display = "block";
     } else {
         if (modalTitle) modalTitle.textContent = "📋 Store Pickup Details";
         if (bannerTitle) bannerTitle.textContent = "🏠 Store Pickup Details";
@@ -1478,6 +1480,7 @@ async function showBillingAddressModal(deliveryMethod) {
         if (pincodeRow) pincodeRow.style.display = "none";
         if (pincodeInput) pincodeInput.required = false;
         if (noteEl) noteEl.style.display = "none";
+        if (courierNoticeEl) courierNoticeEl.style.display = "none";
     }
 
     const setVal = (id, val) => {

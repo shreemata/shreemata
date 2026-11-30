@@ -1372,6 +1372,7 @@ ${stockBadge}
             const pincodeRow = document.getElementById("billingPincodeRow");
             const pincodeInput = document.getElementById("billingPincode");
             const noteEl = document.getElementById("billingSameAsDeliveryNote");
+            const courierNoticeEl = document.getElementById("billingCourierNotice");
 
             if (window.selectedDeliveryMethod === "courier") {
                 if (modalTitle) modalTitle.textContent = "📋 Delivery Details";
@@ -1389,6 +1390,7 @@ ${stockBadge}
                 if (pincodeRow) pincodeRow.style.display = "block";
                 if (pincodeInput) pincodeInput.required = true;
                 if (noteEl) noteEl.style.display = "flex";
+                if (courierNoticeEl) courierNoticeEl.style.display = "block";
             } else {
                 if (modalTitle) modalTitle.textContent = "📋 Store Pickup Details";
                 if (bannerTitle) bannerTitle.textContent = "🏠 Store Pickup Details";
@@ -1405,6 +1407,7 @@ ${stockBadge}
                 if (pincodeRow) pincodeRow.style.display = "none";
                 if (pincodeInput) pincodeInput.required = false;
                 if (noteEl) noteEl.style.display = "none";
+                if (courierNoticeEl) courierNoticeEl.style.display = "none";
             }
 
             const setVal = (id, val) => {
@@ -2650,6 +2653,10 @@ ${stockBadge}
                         <input type="email" id="billingEmail" required
                             style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box; font-size: 14px;"
                             placeholder="Email for order updates & invoice">
+                    </div>
+                    <div id="billingCourierNotice" class="courier-notice-box" data-testid="courier-notice"
+                        style="margin-bottom: 20px; padding: 12px 14px; background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 8px; color: #92400e; font-size: 13px; font-weight: 800; text-align: center; line-height: 1.4;">
+                        COLLECT YOUR COURIER AT NEARBY PROFESSIONAL COURIER OFFICES
                     </div>
                     <div id="billingAddress1Group" style="margin-bottom: 20px;">
                         <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">House/Building
