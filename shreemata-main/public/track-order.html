@@ -821,15 +821,52 @@
     <script>
         let currentCourierNumber = '';
 
+        const INVOICE_PREFIX = 'SM-HBL-';
+        const INITIAL_PREFILL = 'SM-HBL-000000';
+
+        function normalizeTrackingInput(rawValue) {
+            const trimmed = (rawValue || '').trim();
+            if (!trimmed) return '';
+
+            if (/^SM-HBL-/i.test(trimmed)) {
+                const suffix = trimmed.slice(INVOICE_PREFIX.length);
+                if (/^\d+$/.test(suffix) && suffix.length >= 1 && suffix.length <= 10) {
+                    return INVOICE_PREFIX + suffix.padStart(10, '0');
+                }
+                return trimmed;
+            }
+
+            if (/^\d+$/.test(trimmed) && trimmed.length >= 1 && trimmed.length <= 10) {
+                return INVOICE_PREFIX + trimmed.padStart(10, '0');
+            }
+
+            return trimmed;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             // Read query params safely (ignoring any 'type' parameter)
             const urlParams = new URLSearchParams(window.location.search);
             const queryVal = urlParams.get('bill') || urlParams.get('invoice') || urlParams.get('order') || urlParams.get('id');
+            const input = document.getElementById('trackInput');
+
+            if (input) {
+                input.addEventListener('paste', (e) => {
+                    const pasted = (e.clipboardData || window.clipboardData) ? (e.clipboardData || window.clipboardData).getData('text') : '';
+                    if (pasted && /^SM-HBL-/i.test(pasted.trim())) {
+                        e.preventDefault();
+                        input.value = pasted.trim();
+                        input.setSelectionRange(input.value.length, input.value.length);
+                    }
+                });
+            }
             
             if (queryVal && queryVal.trim()) {
-                const input = document.getElementById('trackInput');
                 if (input) input.value = queryVal.trim();
                 checkTrackingStatus(queryVal.trim());
+            } else if (input) {
+                input.value = INITIAL_PREFILL;
+                input.focus();
+                input.setSelectionRange(input.value.length, input.value.length);
             }
 
             // Initialize 3D Galaxy Particle Background
@@ -839,7 +876,7 @@
         async function handleFormSubmit(e) {
             e.preventDefault();
             const input = document.getElementById('trackInput');
-            const term = input ? input.value.trim() : '';
+            const term = normalizeTrackingInput(input ? input.value : '');
             if (!term) return;
             await checkTrackingStatus(term);
         }
